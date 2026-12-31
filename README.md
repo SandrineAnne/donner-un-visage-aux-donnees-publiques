@@ -169,7 +169,7 @@ Fonds de carte : IGN et Etalab, contours administratifs.
 
 ## D'où vient l'idée
 
-D'un défi partagé sur LinkedIn : dix demandes à une IA, des données ouvertes, une page qui marche. Les dix étapes en gardent la méthode. Le reste vient de la fabrication d'[Au beau fixe](https://github.com/SandrineAnne/au-beau-fixe), erreurs comprises. Une agente publique l'a imaginée, avec Claude (Anthropic) pour écrire le code.
+D'un défi partagé sur LinkedIn par [Patrick Gilles](https://www.linkedin.com/in/patrickgilles/) : dix demandes à une IA, des données ouvertes, une page qui marche. Les dix étapes en gardent la méthode. Merci à lui. Le reste vient de la fabrication d'[Au beau fixe](https://github.com/SandrineAnne/au-beau-fixe), erreurs comprises. Une agente publique l'a imaginée, avec Claude (Anthropic) pour écrire le code.
 
 ## Licences
 
