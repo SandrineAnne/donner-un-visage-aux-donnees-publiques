@@ -45,7 +45,7 @@ Cette skill part d'une envie ou d'un besoin. Elle trouve les données qui y rép
 
 > Je voudrais une page sur les petites gares où presque personne ne descend, pour quelqu'un qui aime les trains. En dix secondes, on doit avoir envie de s'y arrêter.
 
-**3. Ajouter la skill à Claude.** [La télécharger](https://github.com/SandrineAnne/donner-un-visage-aux-donnees-publiques/raw/main/donner-un-visage-aux-donnees-publiques.skill), puis suivre [la page d'aide de Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) (en anglais). Dans une organisation, il faut parfois demander à la personne qui gère les comptes. Ensuite, coller la phrase.
+**3. Ajouter la skill à Claude.** [La télécharger](https://github.com/SandrineAnne/donner-un-visage-aux-donnees-publiques/raw/main/donner-un-visage-aux-donnees-publiques.skill), puis suivre [la page d'aide de Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) (en anglais). Dans une organisation, il faut parfois demander à la personne qui gère les comptes. Ensuite, coller la phrase. **Déjà installée ?** Télécharger de nouveau le fichier, puis le mettre à la place de l'ancien : les pages déjà faites ne changent pas.
 
 L'IA pose deux ou trois questions, propose trois idées, puis montre une vraie page. On réagit, elle corrige.
 
