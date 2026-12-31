@@ -2,6 +2,14 @@
 
 # Donner un visage aux données publiques
 
+<p align="center">
+<a href="https://sandrineanne.github.io/donner-un-visage-aux-donnees-publiques/"><img src="https://sandrineanne.github.io/images/boutons/ouvrir.png" width="205" alt="Ouvrir l'outil, sans compte"></a>
+<a href="https://sandrineanne.github.io/mettre-a-jour/#autres"><img src="https://sandrineanne.github.io/images/boutons/mettre-a-jour.png" width="205" alt="Mettre à jour, pas à pas, sans rien casser"></a>
+<a href="https://sandrineanne.github.io/ecrire/?outil=donner-un-visage"><img src="https://sandrineanne.github.io/images/boutons/aide.png" width="205" alt="Poser une question sur une carte postale"></a>
+</p>
+
+<p align="center"><b>Première visite ici ?</b> Rien à comprendre, rien à casser, pas de compte à créer. <a href="https://sandrineanne.github.io/premiere-visite/">GitHub, en deux minutes</a></p>
+
 **Les données publiques appartiennent à tout le monde, et presque personne ne s'en sert.** Elles dorment dans des fichiers de plusieurs milliers de lignes.
 
 Cette skill part d'une envie ou d'un besoin. Elle trouve les données qui y répondent, et en fait une page que l'on a plaisir à ouvrir, avec des chiffres vérifiés. Une skill, c'est une méthode que l'on confie à une IA, avec ses outils.
@@ -26,7 +34,7 @@ Cette skill part d'une envie ou d'un besoin. Elle trouve les données qui y rép
 
 ## Débutants
 
-**Première visite sur GitHub ?** Ce site est fait pour les informaticiens. Il n'y a rien à y comprendre, et rien à casser. **[Ouvrir directement la page](https://sandrineanne.github.io/donner-un-visage-aux-donnees-publiques/)**.
+**Le plus simple** : **[ouvrir directement la page](https://sandrineanne.github.io/donner-un-visage-aux-donnees-publiques/)**.
 
 **1. Regarder ce que cela donne.** Une seule méthode, six sujets, six visages.
 
