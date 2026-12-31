@@ -1,0 +1,54 @@
+titre: Premier plongeon
+accroche: "{=select count(*) from unites} endroits où se baigner en France, et la qualité de leur eau."
+pour: Une famille qui cherche où se baigner cet été
+ressentir: L'envie de plonger, en confiance
+jamais:
+  - Aucune plage n'est classée derrière une autre.
+  - Une eau de qualité insuffisante est dite clairement, jamais mise en avant.
+  - La page ne remplace pas l'affichage sur place le jour même.
+ambiance: large
+police: affiche
+objet: bouee
+ouverture: ouest
+familles:
+  mer: {nom: En mer, dit: Plages et criques}
+  lac: {nom: En lac, dit: "Lacs, étangs, plans d'eau"}
+  riviere: {nom: En rivière, dit: Rivières et fleuves}
+  estuaire: {nom: En estuaire, dit: Là où le fleuve rencontre la mer}
+sources:
+  sites: {nom: "Ministère de la Santé, caractéristiques des sites de baignade", page: "https://www.data.gouv.fr/datasets/57fce28ac751df0e4079df72", date: saison 2025}
+  liste: {nom: "Ministère de la Santé, liste des sites de baignade", page: "https://www.data.gouv.fr/datasets/57fce28ac751df0e4079df72", date: saison 2025}
+  analyses: {nom: "Ministère de la Santé, résultats d'analyses", page: "https://www.data.gouv.fr/datasets/57fce28ac751df0e4079df72", date: saison 2025}
+  saison: {nom: "Ministère de la Santé, informations sur la saison", page: "https://www.data.gouv.fr/datasets/57fce28ac751df0e4079df72", date: saison 2025}
+tables:
+  q: "select code_unique_d_identification_du_site_de_ id, classement c from sites"
+  a: "select code_unique_d_identification_du_site_de_ id, count(*) n, max(resultat_escherichia_coli) pic from analyses group by 1"
+  j: "select code_unique_d_identification_du_site_de_ id, type_d_evenement e, date_de_debut d1, date_de_fin d2 from saison"
+unite:
+  objet: site de baignade
+  objets: sites de baignade
+  sql: >
+    select l.code_unique_d_identification_du_site_de_ id, nom_du_site_de_baignade nom, code_insee_de_la_commune commune,
+    longitude_etrs_89 lon, latitude_etrs_89 lat, coalesce(c.nom, nom_de_la_commune) || coalesce(', ' || c.dep_nom, '') lieu,
+    case type_d_eau when 'Lac' then 'lac' when 'Rivière' then 'riviere' when 'Eau côtière' then 'mer' else 'estuaire' end famille,
+    case when q.c=1 and a.pic<=100 and a.n>=8 then 5 when q.c=1 then 4 when q.c=2 then 3 when q.c=3 then 2 else 1 end niveau,
+    year(date_declaration_ue) an
+    from liste l left join communes c on c.code=code_insee_de_la_commune join q on q.id=l.code_unique_d_identification_du_site_de_ left join a on a.id=q.id
+    where evolution_2025_vs_2024 not ilike '%supprim%'
+indicateurs:
+  qualite: {titre: "La qualité de l'eau", fait: "{t}", source: sites, regle: "Classement officiel fondé sur quatre étés d'analyses", sql: "select id, c v, case c when 1 then 'eau d''excellente qualité' when 2 then 'eau de bonne qualité' when 3 then 'eau de qualité suffisante' when 4 then 'eau de qualité insuffisante : mieux vaut choisir un autre site' else 'pas encore de classement : site récent, ou trop peu d''analyses' end t from q"}
+  controles: {titre: Une eau suivie de près, fait: "{v} analyse{s} de l'eau pendant l'été 2025", source: analyses, sql: "select id, n v from a"}
+  ete: {titre: La saison, fait: "{t}", source: saison, sql: "select id, max(d2-d1) v, 'baignade suivie du ' || strftime(min(d1),'%d/%m') || ' au ' || strftime(max(d2),'%d/%m') || ' en 2025' t from j where e='Saison balnéaire' group by 1"}
+  arrets: {titre: Les jours sans baignade, fait: "{v} interruption{s} pour raison sanitaire pendant l'été 2025", source: saison, sql: "select id, count(*) v from j where e='Interdiction sanitaire' group by 1"}
+  depuis: {titre: Une habitude ancienne, fait: "un site suivi depuis {an}", source: liste, sql: "select code_unique_d_identification_du_site_de_ id, year(date_declaration_ue) v from liste"}
+vues: [carte, familles, {temps: {nom: Au fil des ans, titre: Année où le site a commencé à être suivi}}]
+visite:
+  - {titre: "Trois eaux sur quatre", texte: "{=select count(*) from unites where niveau>=4} sites offrent une eau d'excellente qualité.", vue: carte}
+  - {titre: "La mer n'est pas la seule", texte: "Loin des côtes, {=select count(*) from unites where famille in ('lac','riviere')} lacs et rivières attendent les baigneurs.", vue: familles, familles: [lac, riviere]}
+  - {texte: "Le département qui compte le plus de sites en eau douce : {=select dep_nom from unites join communes on commune=code where famille in ('lac','riviere') group by 1 order by count(*) desc limit 1}.", vue: carte, montre: "select u.id from unites u join communes c on commune=code where famille in ('lac','riviere') and niveau=5 and dep_nom=(select dep_nom from unites join communes on commune=code where famille in ('lac','riviere') group by 1 order by count(*) desc limit 1) limit 6"}
+  - {texte: "Et chaque année, de nouveaux endroits où nager.", vue: temps}
+mots: {familles: "Quelle eau ?", taille: "Plus la bouée est grande, plus l'eau est propre", chercher: "Une plage, une commune ?"}
+niveaux: [à vérifier, suffisante, bonne, excellente, "excellente tout l'été"]
+limites:
+  - Les résultats sont ceux de l'été 2025. Avant de partir, l'affichage sur place et le site baignades.sante.gouv.fr font foi.
+  - La surveillance par des sauveteurs n'est pas dans ces données.

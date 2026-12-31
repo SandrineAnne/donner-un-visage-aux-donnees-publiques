@@ -1,0 +1,35 @@
+titre: Jours de fête
+accroche: "{=select count(*) from unites} festivals en France, du village au grand soir."
+pour: Un programmateur qui cherche des voisins et des idées, au moment de bâtir sa saison
+ressentir: L'envie d'y être
+jamais: [Aucun festival n'est jugé trop petit.]
+unite:
+  objet: festival
+  objets: festivals
+  sql: >
+    select trim(identifiant) id, nom_du_festival nom, lat, lon, code_insee_commune commune,
+    case discipline_dominante when 'Musique' then 'musique' when 'Spectacle vivant' then 'scene' when 'Livre, littérature' then 'livre' when 'Cinéma, audiovisuel' then 'cinema' else 'autres' end famille,
+    case when try_cast(left(annee_de_creation_du_festival,4) as int) between 1850 and 2026 then try_cast(left(annee_de_creation_du_festival,4) as int) end an
+    from festivals qualify row_number() over (partition by trim(identifiant))=1
+ambiance: givre
+police: ronde
+objet: fanion
+ouverture: sud
+familles:
+  musique: {nom: La musique, objet: note}
+  scene: {nom: La scène, objet: fanion}
+  livre: {nom: Les livres, objet: livre}
+  cinema: {nom: Le cinéma, objet: etoile}
+  autres: {nom: Les arts et le reste, objet: goutte}
+sources:
+  festivals: {nom: "Ministère de la Culture, liste des festivals", page: "https://www.data.gouv.fr/datasets/62cf95993d99f22480f49334", date: septembre 2026}
+indicateurs:
+  genre: {titre: Ce que l'on y fête, fait: "{t}", source: festivals, sql: "select trim(identifiant) id, any_value(lower(coalesce(sous_categorie_musique, sous_categorie_spectacle_vivant, sous_categorie_livre_et_litterature, sous_categorie_cinema_et_audiovisuel, discipline_dominante))) t from festivals group by 1"}
+  saison: {titre: La saison, fait: "{t}", source: festivals, sql: "select trim(identifiant) id, any_value(lower(periode_principale_de_deroulement_du_fes)) t from festivals group by 1"}
+  age: {titre: Première édition, fait: "né en {an}", source: festivals, sql: "select id, an v from unites where an is not null"}
+limites: [La liste compte les festivals déclarés ; certains ont pu s’arrêter depuis.]
+vues: [carte, familles, {temps: {titre: Année de la première édition}}]
+visite:
+  - {texte: "{=select count(*) from unites where famille='musique'} festivals font de la musique.", vue: familles, familles: musique}
+  - {texte: "Le plus ancien encore inscrit date de {=select min(an)::int::varchar from unites}.", vue: temps}
+mots: {familles: "Que vient-on fêter ?", chercher: "Un festival, une ville ?"}

@@ -1,0 +1,25 @@
+const $ = i => document.getElementById(i), S = {{SUJETS}}, calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ── Le rideau ── */
+const scene = $('scene'), tirer = $('tirer'), pose = v => { scene.style.setProperty('--r', v + '%'); tirer.value = v; tirer.setAttribute('aria-valuetext', v > 95 ? 'Le fichier seul' : v < 5 ? 'La page seule' : Math.round(v) + ' % de fichier, le reste de page'); };
+let anim = 0; const glisse = (a, b, ms, puis) => { cancelAnimationFrame(anim); if (calme) { pose(b); puis && puis(); return; } const t0 = performance.now(), pas = t => { const u = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - u, 3); pose(a + (b - a) * e); if (u < 1) anim = requestAnimationFrame(pas); else puis && puis(); }; anim = requestAnimationFrame(pas); };
+tirer.addEventListener('input', () => { cancelAnimationFrame(anim); pose(+tirer.value); });
+const repos = () => innerWidth > 820 ? 38 : 42; let ici = 'baignades';
+function habille(k) {
+  const s = S[k], st = $('haut').style; ici = k; for (const [n, v] of [['--fond', s.fond], ['--mot', s.mot], ['--plein', s.sombre ? s.mot : s.mot], ['--creux', s.sombre ? '#0E1533' : '#fff']]) st.setProperty(n, v);
+  $('im').src = 'images/visage-' + k + '.webp'; $('im-t').srcset = 'images/visage-' + k + '-tel.webp'; $('im').alt = s.alt; $('lignes').textContent = s.lignes; $('objet').innerHTML = s.objet; $('ouvrir').href = s.lien; $('ouvrir').textContent = 'Ouvrir « ' + s.nom + ' »';
+  $('leg').innerHTML = '<b>À gauche, le fichier.</b> ' + s.fichier + '<br><b>À droite, la page.</b> ' + s.page; document.querySelectorAll('#sujets button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+}
+$('sujets').innerHTML = Object.entries(S).map(([k, s]) => `<button type="button" data-k="${k}" aria-pressed="false"${s.sombre ? ' class="clair"' : ''}>${s.court}</button>`).join('');
+$('sujets').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.k === ici) return; const v = +tirer.value; glisse(v, 100, 380, () => { habille(b.dataset.k); const fini = () => glisse(100, repos(), 1100); $('im').complete ? fini() : $('im').decode().then(fini, fini); }); };
+habille('baignades'); calme ? pose(repos()) : (pose(100), setTimeout(() => glisse(100, repos(), 1700), 700));
+
+/* ── La phrase à dire ── */
+const IDEES = {
+  soi: [['les prénoms d’une famille, et l’époque de chacun', 'pour un repas où trois générations sont à table', 'avoir envie de raconter une histoire'], ['les endroits où nager dans une eau propre', 'pour choisir où partir cet été', 'sentir l’eau fraîche'], ['les petites gares où presque personne ne descend', 'pour quelqu’un qui aime les trains', 'avoir envie de s’y arrêter'], ['les festivals à moins d’une heure d’ici', 'pour une bande d’amis', 'trouver un week-end qui plaît à tous'], ['les musées dont personne ne parle', 'pour un dimanche de pluie avec des enfants', 'tomber sur une surprise'], ['les rues qui portent le nom d’une femme', 'pour une classe de CM2', 'découvrir quelqu’un que l’on ne connaissait pas']],
+  travail: [['les communes où ouvrir un atelier de vélos', 'pour deux associés qui hésitent', 'pouvoir en retenir trois'], ['les équipements sportifs accessibles à tous', 'pour répondre à un habitant au guichet', 'savoir où l’envoyer'], ['les métiers qui recrutent dans le département', 'pour un forum de l’emploi', 'se dire que la porte est ouverte'], ['les ateliers d’artisans qui se visitent', 'pour un office de tourisme', 'avoir envie de pousser la porte'], ['les librairies indépendantes et leurs voisines', 'pour préparer une tournée de clients', 'voir la route se dessiner'], ['les marchés publics déjà passés près d’ici', 'pour une petite entreprise qui n’ose pas répondre', 'comprendre que c’est à sa portée']]
+};
+const tour = { soi: 0, travail: 0 }, qui = () => document.querySelector('[name=qui]:checked').value, propose = () => IDEES[qui()][tour[qui()] % IDEES[qui()].length].forEach((t, i) => { $('t' + i).textContent = t; });
+document.querySelectorAll('[name=qui]').forEach(r => r.onchange = () => { propose(); $('fait').textContent = ''; }); $('autre').onclick = () => { tour[qui()]++; propose(); $('fait').textContent = ''; };
+for (const i of [0, 1, 2]) { const t = $('t' + i); if (t.contentEditable !== 'plaintext-only') t.contentEditable = 'true'; t.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ($('t' + (i + 1)) || $('copier')).focus(); } }); t.addEventListener('paste', e => { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain').replace(/\s+/g, ' ')); }); }
+$('copier').onclick = async () => { const s = $('dire').textContent.replace(/\s+/g, ' ').trim() + (qui() === 'travail' ? ' C’est pour un usage professionnel.' : ' C’est pour soi, par curiosité.'); try { await navigator.clipboard.writeText(s); } catch { const a = document.createElement('textarea'); a.value = s; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); } $('fait').textContent = 'Phrase copiée. Il n’y a plus qu’à la coller.'; };
+propose();

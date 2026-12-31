@@ -1,0 +1,43 @@
+# Sans carte ; partir de soi avec un prénom et une année ; série annuelle
+titre: "À l'appel !"
+accroche: "{=select count(*) from unites} prénoms donnés en France depuis 1900, et l'année où chacun a brillé."
+pour: Toute personne qui a un prénom, seule ou en famille, un jour de repas
+ressentir: La surprise, puis l'envie de chercher le prénom des autres
+jamais:
+  - Aucun prénom n'est dit démodé, ridicule ou mal porté.
+  - Aucune origine, aucun milieu social n'est déduit d'un prénom.
+  - Ce qui est tapé ne quitte pas l'appareil.
+ambiance: brique
+police: livre
+objet: bulle
+ouverture: centre
+depart: {titre: Partir d'un prénom, question: "Quel prénom, et quelle année ?", sous: "Un prénom de la famille et une année qui compte : une naissance, une rencontre.", objet: Un prénom, exemple: Camille, annee: Une année, bouton: Voir}
+familles:
+  aieux: {nom: Avant 1930, dit: Le sommet des arrière-grands-parents}
+  grands: {nom: De 1930 à 1964, dit: Des noms de cour de récréation d'après-guerre}
+  parents: {nom: De 1965 à 1994, dit: Ceux des premières consoles}
+  enfants: {nom: Depuis 1995, dit: Ceux des écoles d'aujourd'hui}
+sources:
+  nat: {nom: "Insee, fichier des prénoms, état civil", page: "https://www.insee.fr/fr/statistiques/8595130", date: 1900 à 2025}
+tables:
+  p: "select prenom, periode an, sum(valeur) v from nat where length(prenom)>1 group by 1,2"
+  t: "select prenom, sum(v) total, arg_max(an, v) pic, max(v) haut, min(an) debut, count(*) annees from p group by 1 having sum(v)>=4000"
+unite:
+  objet: prénom
+  objets: prénoms
+  sql: "select prenom id, prenom nom, pic an, total taille, case when pic<1930 then 'aieux' when pic<1965 then 'grands' when pic<1995 then 'parents' else 'enfants' end famille from t"
+indicateurs:
+  sommet: {titre: Son année, fait: "son sommet : {an}", source: nat, sql: "select prenom id, pic v from t"}
+  total: {titre: Depuis 1900, fait: "près de {v} naissances depuis 1900", source: nat, regle: "Nombres arrondis au multiple de 5 par l'Insee", sql: "select prenom id, total v from t"}
+  duree: {titre: Sa présence, fait: "donné {v} années sur 126", source: nat, sql: "select prenom id, annees v from t"}
+serie: {titre: Année par année, source: nat, sql: "select prenom id, an, v from p where prenom in (select prenom from t)", phrase: "{v0} naissances en {a0}, {v1} en {a1}. Le sommet : {max} en {amax}.", regle: "Une année sans barre : trop peu de naissances pour être publiées"}
+vues: [{temps: {nom: Au fil du siècle, titre: Année où le prénom a été le plus donné}}, familles]
+visite:
+  - {titre: "Un siècle de prénoms", texte: "Chaque bulle est un prénom, posée sur l'année où il a été le plus donné."}
+  - {texte: "Le plus donné de tous : {=select upper(prenom[1]) || lower(prenom[2:]) from t order by total desc limit 1}, avec {=select max(total) from t} naissances.", montre: "select prenom from t order by total desc limit 1"}
+  - {texte: "En 2025, {=select count(*) from t where pic=2025} prénoms vivent leur plus belle année.", montre: "select prenom from t where pic=2025 order by haut desc limit 6"}
+mots: {familles: Quatre générations, taille: "Plus la bulle est grande, plus le prénom a été donné", chercher: Quel prénom ?}
+phrase: "{nom}, {fait}."
+limites:
+  - Le fichier compte les naissances en France, pas les personnes vivantes.
+  - Les prénoms donnés à moins de 4 000 enfants depuis 1900 n'ont pas de bulle ici, faute de place.

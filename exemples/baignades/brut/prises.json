@@ -1,0 +1,96 @@
+{
+ "sites": {
+  "quoi": "1d23bd32-e287-4d08-a611-563f27ce0048",
+  "opt": [],
+  "page": "https://www.data.gouv.fr/datasets/57fce28ac751df0e4079df72",
+  "titre": "Données de rapportage de la saison balnéaire ",
+  "producteur": "Ministère des Solidarités et de la Santé",
+  "licence": "fr-lo",
+  "date": "2026-06-25",
+  "url": "https://static.data.gouv.fr/resources/donnees-de-rapportage-de-la-saison-balneaire-1/20260625-080712/saison-balneaire-2025-caracteristiques-des-sites-de-baignade.csv",
+  "lignes": 3397,
+  "colonnes": [
+   "saison_balneaire",
+   "region",
+   "departement",
+   "code_unique_d_identification_du_site_de_",
+   "identifiant_du_regroupement",
+   "classement",
+   "contrainte_geographique",
+   "lien_url_vers_le_profil_de_baignade",
+   "remarques"
+  ]
+ },
+ "analyses": {
+  "quoi": "04646950-b1e1-4ea7-903f-82683da096c4",
+  "opt": [],
+  "page": "https://www.data.gouv.fr/datasets/57fce28ac751df0e4079df72",
+  "titre": "Données de rapportage de la saison balnéaire ",
+  "producteur": "Ministère des Solidarités et de la Santé",
+  "licence": "fr-lo",
+  "date": "2026-06-25",
+  "url": "https://static.data.gouv.fr/resources/donnees-de-rapportage-de-la-saison-balneaire-1/20260625-080706/saison-balneaire-2025-resultats-danalyses.csv",
+  "lignes": 33907,
+  "colonnes": [
+   "saison_balneaire",
+   "region",
+   "departement",
+   "code_unique_d_identification_du_site_de_",
+   "date_du_prelevement",
+   "resultat_enterocoques_intestinaux",
+   "resultat_escherichia_coli",
+   "statut_du_resultat_ei",
+   "statut_du_resultat_ec",
+   "statut_du_prelevement",
+   "remarques"
+  ]
+ },
+ "saison": {
+  "quoi": "c170be66-e5b3-48e8-94b3-383793144040",
+  "opt": [],
+  "page": "https://www.data.gouv.fr/datasets/57fce28ac751df0e4079df72",
+  "titre": "Données de rapportage de la saison balnéaire ",
+  "producteur": "Ministère des Solidarités et de la Santé",
+  "licence": "fr-lo",
+  "date": "2026-06-25",
+  "url": "https://static.data.gouv.fr/resources/donnees-de-rapportage-de-la-saison-balneaire-1/20260625-080717/saison-balneaire-2025-informations-sur-la-saison.csv",
+  "lignes": 4931,
+  "colonnes": [
+   "saison_balneaire",
+   "region",
+   "departement",
+   "code_unique_d_identification_du_site_de_",
+   "type_d_evenement",
+   "date_de_debut",
+   "date_de_fin",
+   "mesures_de_gestion",
+   "remarques"
+  ]
+ },
+ "liste": {
+  "quoi": "27c2535a-4ba9-4f48-9ba5-e5d6ca97f750",
+  "opt": [],
+  "page": "https://www.data.gouv.fr/datasets/57fce28ac751df0e4079df72",
+  "titre": "Données de rapportage de la saison balnéaire ",
+  "producteur": "Ministère des Solidarités et de la Santé",
+  "licence": "fr-lo",
+  "date": "2025-12-15",
+  "url": "https://static.data.gouv.fr/resources/donnees-de-rapportage-de-la-saison-balneaire-1/20251215-174117/liste-des-sites-de-baignade-saison-2025-opendata-v2.csv",
+  "lignes": 3397,
+  "colonnes": [
+   "saison_balneaire",
+   "region",
+   "departement",
+   "code_unique_d_identification_du_site_de_",
+   "precedent_code_unique_d_identification_d",
+   "evolution_2025_vs_2024",
+   "nom_du_site_de_baignade",
+   "code_insee_de_la_commune",
+   "nom_de_la_commune",
+   "date_declaration_ue",
+   "type_d_eau",
+   "longitude_etrs_89",
+   "latitude_etrs_89"
+  ]
+ }
+}

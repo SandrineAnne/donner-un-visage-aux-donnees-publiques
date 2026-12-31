@@ -1,0 +1,17 @@
+{
+ "nat": {
+  "quoi": "https://www.insee.fr/fr/statistiques/fichier/8595130/prenoms-2025-nat_csv.zip",
+  "opt": [],
+  "page": "https://www.insee.fr/fr/statistiques/fichier/8595130/prenoms-2025-nat_csv.zip",
+  "titre": "https://www.insee.fr/fr/statistiques/fichier/8595130/prenoms-2025-nat_csv.zip",
+  "url": "https://www.insee.fr/fr/statistiques/fichier/8595130/prenoms-2025-nat_csv.zip",
+  "lignes": 724645,
+  "colonnes": [
+   "sexe",
+   "prenom",
+   "periode",
+   "valeur",
+   "rang"
+  ]
+ }
+}

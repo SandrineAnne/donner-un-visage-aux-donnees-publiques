@@ -1,0 +1,22 @@
+{
+ "loyers": {
+  "quoi": "89956da9-5b9b-41d7-8703-18dbec4d54a2",
+  "opt": [
+   "--colonnes=INSEE_C,loypredm2,TYPPRED,nbobs_com",
+   "--ou=DEP='37'"
+  ],
+  "page": "https://www.data.gouv.fr/datasets/6751be987c09f4be821c6934",
+  "titre": "\"Carte des loyers\" - Indicateurs de loyers d'annonce par commune en 2024",
+  "producteur": "Ministère de la Transition écologique",
+  "licence": "lov2",
+  "date": "2024-12-05",
+  "url": "https://static.data.gouv.fr/resources/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2024/20241205-153048/pred-app12-mef-dhup.csv",
+  "lignes": 272,
+  "colonnes": [
+   "insee_c",
+   "loypredm2",
+   "typpred",
+   "nbobs_com"
+  ]
+ }
+}

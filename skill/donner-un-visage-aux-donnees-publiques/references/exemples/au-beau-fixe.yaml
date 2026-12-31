@@ -1,0 +1,37 @@
+# Refait Au beau fixe : 34 868 communes, 110 indicateurs du socle
+titre: Au beau fixe
+accroche: "Un cadeau pour les {=select count(*) from communes} communes de France : à chacune, ce qui la rend fière."
+pour: Un maire, et tous ceux qui aiment leur commune
+ressentir: De la joie et de la fierté, sans chauvinisme
+jamais:
+  - Aucun bas de classement, aucune commune nommée derrière une autre.
+  - Ni délinquance, ni revenus, ni pauvreté.
+  - Aucun nom d'élu, aucune donnée personnelle.
+unite: commune
+ambiance: soleil
+police: ronde
+objet: montgolfiere
+ouverture: est
+depart: {titre: Partir de sa commune, question: "Quelle commune ?", sous: "Celle où l'on vit, où l'on est né, où l'on travaille.", objet: Une commune, exemple: Joyeuse, bouton: Voir sa fierté}
+familles:
+  ensemble: {nom: Faire ensemble, dit: "Associations, clubs, votes"}
+  egalite: {nom: À égalité, dit: "Soins, droits, femmes et hommes"}
+  partage: {nom: Partager les savoirs, dit: "Culture, école, lecture"}
+  demain: {nom: Inventer demain, dit: "Énergie, mobilités, projets"}
+  vivant: {nom: Prendre soin du vivant, dit: "Forêts, eau, sols"}
+  vie: {nom: Bien vivre ici, dit: "Familles, accueil, services"}
+  faire: {nom: Savoir faire, dit: "Emploi, industrie, artisans"}
+  memoire: {nom: Transmettre, dit: "Mémoire, architecture"}
+  tresors: {nom: Dénicher des trésors, dit: "Étoiles, noms de rues, cinéma"}
+socle:
+  ensemble: ["a_*"]
+  egalite: ["b_*"]
+  partage: ["c_*"]
+  demain: ["d_*"]
+  vivant: ["e_*"]
+  vie: ["f_*"]
+  faire: ["g_*"]
+  memoire: ["h_*"]
+  tresors: [o_joie, o_nom, o_film, o_peinte, o_lavoirs, o_fontaines, o_orgue, o_court]
+vues: [carte, familles]
+mots: {familles: Neuf façons de briller, taille: "Plus elle rayonne loin, plus sa montgolfière grandit", meme: "La même fierté, ailleurs", aussi: D'autres raisons d'être fiers, voisins: Dans la même intercommunalité}

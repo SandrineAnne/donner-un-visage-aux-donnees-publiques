@@ -1,0 +1,38 @@
+{
+ "epv": {
+  "quoi": "9bca3cea-1659-422d-8c4d-40137b2a1ee8",
+  "opt": [],
+  "page": "https://www.data.gouv.fr/datasets/66fde00a0d497789e7436d9f",
+  "titre": "Entreprises du patrimoine vivant (EPV)",
+  "producteur": "Ministères économiques et financiers",
+  "licence": "lov2",
+  "date": "2026-10-26",
+  "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/entreprises-du-patrimoine-vivant-epv/exports/csv?use_labels=true",
+  "lignes": 1266,
+  "colonnes": [
+   "raison_sociale",
+   "siret",
+   "code_naf",
+   "libelle_naf",
+   "region",
+   "date_de_labellisation",
+   "date_de_fin_de_labellisation",
+   "univers",
+   "n_departement",
+   "departement",
+   "site_internet",
+   "taille_dentreprise",
+   "type_de_clientele",
+   "description_courte",
+   "secteur_dactivite",
+   "type_de_produits",
+   "gamme_de_prix",
+   "visite_autorisee",
+   "informations_complementaires_concernant_",
+   "entreprise_artisanale",
+   "gamme_de_prix_order",
+   "lat",
+   "lon"
+  ]
+ }
+}

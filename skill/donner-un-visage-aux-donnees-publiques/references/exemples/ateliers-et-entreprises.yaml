@@ -1,0 +1,41 @@
+# Des entreprises, une ambiance de nuit, un usage professionnel ou personnel
+titre: Lumière à l'atelier
+accroche: "{=select count(*) from unites} ateliers d'exception en France, et ceux qui ouvrent leur porte."
+pour: Un office de tourisme, un acheteur ou un jeune qui cherche son métier, au moment de choisir où aller
+ressentir: L'envie de pousser la porte
+jamais:
+  - Aucun atelier n'est noté ni classé.
+  - Un atelier qui ne reçoit pas de visite est respecté, pas mis en faute.
+ambiance: nuit
+police: affiche
+objet: lanterne
+ouverture: centre
+familles:
+  maison: {nom: La maison, dit: "Meubles, tissus, arts de la table"}
+  mode: {nom: Le vêtement et la parure, dit: "Mode, cuir, bijoux, parfum"}
+  gout: {nom: Le goût, dit: "Confiseurs, brasseurs, maîtres du sel"}
+  batir: {nom: Bâtir et restaurer, dit: "Pierre, charpente, vitrail"}
+  machine: {nom: La précision, dit: "Industrie, mécanique, médical"}
+  art: {nom: Les arts et les loisirs, dit: "Instruments, livres, bateaux"}
+sources:
+  epv: {nom: "Ministère de l'Économie, entreprises du patrimoine vivant", page: "https://www.data.gouv.fr/datasets/66fde00a0d497789e7436d9f", date: octobre 2026}
+unite:
+  objet: atelier
+  objets: ateliers
+  sql: >
+    select siret id, raison_sociale nom, lat, lon, departement lieu, year(date_de_labellisation) an,
+    case when univers in ('Ameublement et décoration','Arts de la table') then 'maison' when univers='Mode et beauté' then 'mode' when univers='Gastronomie' then 'gout'
+    when univers like 'Archi%' then 'batir' when univers like 'Equip%' then 'machine' else 'art' end famille,
+    case when visite_autorisee='Oui' and type_de_clientele like 'Particuliers%' then 5 when visite_autorisee='Oui' then 4 when type_de_clientele like 'Particuliers%' then 2 else 1 end niveau
+    from epv where date_de_fin_de_labellisation>=date '2026-12-31' qualify row_number() over (partition by siret order by date_de_labellisation desc)=1
+indicateurs:
+  produit: {titre: Ce que l'on y fabrique, fait: "{t}", source: epv, sql: "select siret id, any_value(coalesce(type_de_produits, libelle_naf)) t from epv group by 1"}
+  visite: {titre: La porte, fait: "{t}", source: epv, sql: "select siret id, any_value(case visite_autorisee when 'Oui' then 'des visites sont possibles, à demander avant de venir' when 'Non' then 'pas de visite, mais un savoir-faire à découvrir autrement' end) t from epv group by 1"}
+  label: {titre: Le label, fait: "entreprise du patrimoine vivant depuis {an} (dernière labellisation)", source: epv, sql: "select siret id, max(year(date_de_labellisation)) v from epv group by 1"}
+  taille: {titre: L'équipe, fait: "{t}", source: epv, sql: "select siret id, any_value(case when taille_dentreprise like 'TPE%' then 'une très petite entreprise' when taille_dentreprise like 'PME%' then 'une petite ou moyenne entreprise' when taille_dentreprise like 'ETI%' then 'une grande maison' end) t from epv group by 1"}
+vues: [carte, familles]
+visite:
+  - {texte: "La nuit, un pays d'ateliers. {=select count(*) from unites where niveau>=4} acceptent des visites.", vue: carte}
+  - {titre: Le goût, texte: "{=select count(*) from unites where famille='gout'} maisons font vivre une recette.", vue: familles, familles: [gout]}
+mots: {familles: Six savoir-faire, taille: "Plus la lanterne est grande, plus la porte s'ouvre", chercher: "Un atelier, un nom", porter: Suivre les lumières, porter2: "D'atelier en atelier"}
+niveaux: [à découvrir, reçoit des clients, "", visites possibles, "visites, tout public"]

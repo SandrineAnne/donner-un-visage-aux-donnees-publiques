@@ -1,0 +1,32 @@
+# Aider à décider, sur un seul département, indicateurs du socle et loyers
+titre: Où poser l'atelier ?
+accroche: "{=select count(*) from communes} communes de Touraine, vues par quelqu'un qui veut réparer des vélos."
+pour: Un artisan qui cherche où installer son atelier de réparation de vélos, avant de visiter des locaux
+ressentir: De la clarté, et l'envie d'aller voir sur place
+jamais:
+  - Aucune commune n'est déconseillée.
+  - La page ne remplace ni une étude de marché ni une visite.
+unite: commune
+territoire: dep:37
+tout_dire: true
+ambiance: foret
+police: claire
+objet: fanion
+ouverture: centre
+depart: {titre: Partir d'une commune, question: "Quelle commune regarder d'abord ?", objet: Une commune, exemple: Amboise, bouton: Regarder}
+familles:
+  clients: {nom: Des cyclistes, dit: Trajets quotidiens à vélo}
+  vie: {nom: De la vie, dit: "Commerces, jeunes adultes, nouveaux habitants"}
+  cout: {nom: Un loyer doux, dit: Loyers d'annonce plus bas qu'ailleurs}
+sources:
+  loyers: {nom: "Ministère de la Transition écologique, carte des loyers", page: "https://www.data.gouv.fr/datasets/6751be987c09f4be821c6934", date: "2024"}
+indicateurs:
+  d_velo: {socle: d_velo, famille: clients, poids: 3}
+  f_commerces: {socle: f_commerces, famille: vie}
+  f_2539: {socle: f_2539, famille: vie}
+  f_accueil: {socle: f_accueil, famille: vie}
+  loyer: {famille: cout, titre: Un loyer doux, fait: "{v} € de loyer par m² pour un petit logement", dec: 1, source: loyers, portees: F, sens: bas, regle: "Loyer estimé à partir d'annonces ; un local professionnel se négocie à part", sql: "select insee_c id, loypredm2 v from loyers"}
+vues: [carte, familles, {echelle: {par: loyer, nom: Par loyer, titre: Loyer par m² d'un petit logement, unite: €, dec: 0}}]
+visite:
+  - {texte: "Là où l'on va déjà travailler à vélo.", vue: carte, familles: clients, montre: "select id from resultats where k='d_velo' order by v desc limit 5"}
+mots: {familles: Trois bonnes raisons, taille: "Plus le fanion est grand, plus l'atout est net", meme: "Le même atout, ailleurs en Touraine"}
