@@ -1,14 +1,14 @@
-[![Le même endroit, vu deux fois. À gauche, un fichier de lignes grises. Un rideau s'ouvre, et à droite apparaît une carte de France couverte de bouées, puis de lanternes](images/banniere.webp)](https://sandrineanne.github.io/donner-un-visage-aux-donnees-publiques/)
-
 # Donner un visage aux données publiques
 
 <p align="center">
-<a href="https://sandrineanne.github.io/donner-un-visage-aux-donnees-publiques/"><img src="https://sandrineanne.github.io/images/boutons/ouvrir.png" width="205" alt="Ouvrir l'outil, sans compte"></a>
-<a href="https://sandrineanne.github.io/mettre-a-jour/#autres"><img src="https://sandrineanne.github.io/images/boutons/mettre-a-jour.png" width="205" alt="Mettre à jour, pas à pas, sans rien casser"></a>
-<a href="https://sandrineanne.github.io/ecrire/?outil=donner-un-visage"><img src="https://sandrineanne.github.io/images/boutons/aide.png" width="205" alt="Poser une question sur une carte postale"></a>
+<a href="https://sandrineanne.github.io/donner-un-visage-aux-donnees-publiques/"><img src="https://sandrineanne.github.io/images/boutons/ouvrir.png" width="200" alt="Ouvrir l'outil, sans compte"></a>
+<a href="https://sandrineanne.github.io/mettre-a-jour/#autres"><img src="https://sandrineanne.github.io/images/boutons/mettre-a-jour.png" width="200" alt="Mettre à jour, pas à pas, sans rien casser"></a>
+<a href="https://sandrineanne.github.io/ecrire/?outil=donner-un-visage"><img src="https://sandrineanne.github.io/images/boutons/aide.png" width="200" alt="Poser une question sur une carte postale"></a>
 </p>
 
 <p align="center"><b>Première visite ici ?</b> Rien à comprendre, rien à casser, pas de compte à créer. <a href="https://sandrineanne.github.io/premiere-visite/">GitHub, en deux minutes</a></p>
+
+[![Le même endroit, vu deux fois. À gauche, un fichier de lignes grises. Un rideau s'ouvre, et à droite apparaît une carte de France couverte de bouées, puis de lanternes](images/banniere.webp)](https://sandrineanne.github.io/donner-un-visage-aux-donnees-publiques/)
 
 **Les données publiques appartiennent à tout le monde, et presque personne ne s'en sert.** Elles dorment dans des fichiers de plusieurs milliers de lignes.
 
