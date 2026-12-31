@@ -52,7 +52,7 @@ h2{font-size:clamp(2rem,4.3vw,3.5rem);line-height:1.02}
 .b.vide{background:none;color:var(--encre);box-shadow:inset 0 0 0 2.5px var(--encre)}.note{margin-top:16px;color:var(--doux);max-width:44em;font-size:1.05rem}
 
 .suite ol{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 44px;margin-top:36px}.suite li{border-top:4px solid var(--encre);padding-top:16px}.suite li b{display:block;font:700 1.55rem/1.15 Bricolage,sans-serif;margin-bottom:8px}
-.lire{padding-top:0}.lire .trois{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px}.lire img{border-radius:12px;box-shadow:0 0 0 1px var(--filet)}.lire figcaption{margin-top:12px;font-weight:600}
+.suite .note{margin-top:36px}.lire{padding-top:0}.lire .trois{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px}.lire img{border-radius:12px;box-shadow:0 0 0 1px var(--filet)}.lire figcaption{margin-top:12px;font-weight:600}
 .tresor{background:#F4C64E;color:#1C3324}.tresor .d{display:grid;grid-template-columns:1fr 1fr;gap:30px 64px;align-items:center}.tresor .chapo{color:#1C3324}.tresor img{border-radius:18px}.tresor ul{margin-top:20px;display:grid;gap:12px;max-width:34em}.tresor li{padding-left:22px;position:relative}.tresor li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:#1C3324}
 .prendre dl{display:grid;grid-template-columns:minmax(200px,.8fr) 2fr;margin-top:32px;border-top:2px solid var(--filet)}.prendre dt,.prendre dd{padding:22px 0;border-bottom:2px solid var(--filet)}.prendre dt{font:700 1.35rem/1.2 Bricolage,sans-serif;padding-right:24px}.prendre dd p+p{margin-top:12px}.prendre dd p{max-width:44em}
 .savoir{background:#F1F6F7}.savoir ul{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;margin-top:28px}.savoir b{font-weight:700}
@@ -90,6 +90,7 @@ footer{padding:36px 0 52px;color:var(--doux)}footer p+p{margin-top:8px}
 <section class="suite"><div class="d">
   <h2>Trois <span style="white-space:nowrap">rendez-vous</span>, et c’est tout</h2>
   <ol><li><b>1. Choisir l’idée</b>Trois propositions vraiment différentes, en trois lignes chacune. On en prend une, ou on dit non.</li><li><b>2. Voir une vraie page</b>Elle est imparfaite, c’est fait exprès. On réagit devant une page, pas devant un plan.</li><li><b>3. Relire et partager</b>Les nombres sont recalculés, les couleurs et les mots relus. La page tient dans un seul fichier.</li></ol>
+  <p class="note"><b>Et c’est frugal.</b> L’IA réfléchit, un programme travaille : elle n’écrit pas le code de la page, et ne voit que quelques lignes des données. Moins de tokens, donc moins cher et moins de calcul. <a href="https://github.com/SandrineAnne/donner-un-visage-aux-donnees-publiques#frugale-en-tokens-et-pourquoi-cela-compte">Pourquoi, et combien</a>.</p>
 </div></section>
 <section class="lire"><div class="d">
   <h2>La même page, lisible par le plus grand nombre</h2>

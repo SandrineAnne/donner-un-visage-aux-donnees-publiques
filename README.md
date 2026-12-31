@@ -92,6 +92,26 @@ objet: fanion
 
 Entre accolades, le nombre est calculé. Personne ne le tape à la main, donc personne ne se trompe.
 
+### Frugale en tokens, et pourquoi cela compte
+
+Un token, c'est un petit morceau de mot. Une IA compte tout ce qu'elle lit et écrit en tokens. C'est ce que l'on paie, ou ce qui use son quota de la journée. Moins de tokens, c'est donc moins cher, moins de calcul, et davantage d'essais avant la limite.
+
+**Le principe : l'IA réfléchit, un programme travaille.**
+
+| Ce qui coûte d'habitude | Ici |
+|---|---|
+| Écrire le code de la page | Il est déjà prêt. L'IA écrit une recette de 30 à 55 lignes |
+| Lire les données | Un programme les lit. L'IA n'en voit que quelques lignes, pour les comprendre |
+| Tout recommencer pour un détail | On change une ligne de la recette |
+| Regarder les écrans un par un | Une seule image les réunit tous |
+| Mettre à jour chaque mois | Un programme s'en charge, sans IA |
+
+**Trois habitudes pour dépenser encore moins :**
+
+1. Tout dire dès la première phrase : le sujet, pour qui, ce que l'on doit ressentir.
+2. Regrouper ses remarques en un seul message, plutôt que dix petits.
+3. Ouvrir une nouvelle conversation pour chaque sujet. Une IA relit toute la conversation à chaque réponse.
+
 ### Et les données de son organisation ?
 
 ![Le miroir d'un fichier inventé de prêts de matériel : ce qu'il peut déjà raconter, et deux gestes pour le faire parler](images/miroir.webp)
@@ -110,7 +130,7 @@ python scripts/atelier.py miroir mon-fichier.xlsx
 
 ### Le partage du travail
 
-L'IA fait trois choses : comprendre l'intention, trouver l'idée, écrire les mots. Un programme, `atelier.py`, fait tout le reste. Elle n'écrit donc ni page ni calcul, et ne lit jamais les données : cela coûte peu, et se trompe moins. Dépense estimée : 7 000 à 14 000 tokens par page, hors conversation. C'est une estimation, pas une mesure de facturation.
+L'IA fait trois choses : comprendre l'intention, trouver l'idée, écrire les mots. Un programme, `atelier.py`, fait tout le reste. Elle n'écrit donc pas le code de la page, et ne voit que des extraits des données : cela coûte peu, et se trompe moins.
 
 | Commande | Ce qu'elle fait |
 |---|---|
@@ -121,6 +141,27 @@ L'IA fait trois choses : comprendre l'intention, trouver l'idée, écrire les mo
 | `montrer` | Une seule image avec tous les écrans, pour que l'IA regarde à moindre coût |
 | `actualiser`, `transmettre` | Refait la page avec les données du jour, prépare un dossier complet |
 | `miroir` | Lit un fichier interne sans montrer ses valeurs |
+| `bilan` | Estime les tokens dépensés pour la page |
+
+### Frugale par construction
+
+| Ce que l'IA lit ou écrit pour une page | Tokens, ordre de grandeur |
+|---|---:|
+| Les consignes : `SKILL.md`, la recette, la finition, les pièges | 6 000 |
+| Deux fiches, seulement si besoin : les sources, l'intention | 1 800 |
+| Les réponses des commandes | 1 000 à 3 500 |
+| Deux ou trois images de contrôle | 3 000 à 4 500 |
+| La recette qu'elle écrit | 600 à 1 600 |
+| **Total** | **11 000 à 17 000** |
+
+**Ce qui n'est pas dépensé :**
+
+- **Le code**, environ 66 000 tokens. L'IA ne l'écrit pas, et `SKILL.md` lui demande de ne pas l'ouvrir. L'économie compte double : écrire coûte en général plus cher que lire.
+- **Les données.** Le fichier des prénoms compte 15,7 millions de caractères, soit plusieurs millions de tokens. Le programme le lit avec DuckDB. L'IA en voit 15 lignes au plus par question.
+
+**Comment c'est obtenu :** des fiches ouvertes une par une, au moment utile ; des commandes qui répondent court et gardent le détail dans des fichiers ; une recette que l'on retouche sans la réécrire ; un contrôle fait par le programme, pas par une relecture de l'IA.
+
+**Ce que ces chiffres valent :** ce sont des estimations, à raison de 3,3 caractères par token et de 1 500 tokens par image. La commande `bilan` refait le calcul pour chaque page. N'y sont comptés ni la conversation, ni la réflexion de l'IA, ni la relecture de tout l'échange à chaque réponse : la facture réelle est donc plus élevée. Aucune comparaison n'a été mesurée avec une IA travaillant sans la skill.
 
 ### Ce que le contrôle vérifie
 

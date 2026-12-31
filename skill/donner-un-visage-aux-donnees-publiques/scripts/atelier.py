@@ -471,7 +471,7 @@ def miroir(f, *o):
     for _, t, x in G: dit('geste :', t, '|', x)
     if garder: dit('à garder pour soi :', ', '.join(garder))
 def bilan(*_):
-    j = json.load(open('.atelier.json')) if os.path.exists('.atelier.json') else {'lu': 0, 'commandes': [], 'images': 0}; t = lambda n: round(n / 3.3); f = lambda p: len(open(p, encoding='utf-8').read()) if os.path.exists(p) else 0; m = f(ICI + '/SKILL.md') + f(ICI + '/references/recette.md'); r = f('recette.yaml')
+    j = json.load(open('.atelier.json')) if os.path.exists('.atelier.json') else {'lu': 0, 'commandes': [], 'images': 0}; t = lambda n: round(n / 3.3); f = lambda p: len(open(p, encoding='utf-8').read()) if os.path.exists(p) else 0; m = sum(f(f'{ICI}/{x}') for x in ('SKILL.md', 'references/recette.md', 'references/finition.md', 'references/pieges.md')); r = f('recette.yaml')
     code = sum(f(f'{ICI}/{d}/{x}') for d, l in (('scripts', ('atelier.py', 'calcul.py', 'dessin.py', 'fond.py', 'miroir.py')), ('assets/page', ('moteur.js', 'page.html'))) for x in l)
     dit(f"ordre de grandeur, hors conversation : consignes {t(m)}, réponses des commandes {t(j['lu'])} ({len(j['commandes'])} commandes), images {1500 * j['images']}, recette {t(r)}. Total proche de {round((t(m + j['lu'] + r) + 1500 * j['images']) / 100) * 100} tokens.\nLe code déjà prêt, que l'IA n'a ni à écrire ni à lire, en représente environ {round(t(code) / 1000)} 000.")
 
